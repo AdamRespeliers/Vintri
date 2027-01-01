@@ -1,5 +1,5 @@
-# Générés par build-opera.sh et sign.sh
-opera-gx/
+# Fichiers générés
+chromium/
 signed/
 *.xpi
 *.zip

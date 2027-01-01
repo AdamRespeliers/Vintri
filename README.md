@@ -54,6 +54,12 @@ Aucune dépendance à installer.
 
 ```sh
 node --test         # tests
-./build-opera.sh    # version Chromium dans opera-gx/ (demande jq)
 ./sign.sh           # signature par Mozilla, sans publication ; clés dans ~/.config/messagerie-vinted/amo.env
+```
+
+Version Chromium, dans `chromium/` (demande `jq`) :
+
+```sh
+mkdir -p chromium && cp theme.js logic.js content.js style.css chromium/
+jq '.manifest_version = 3 | del(.browser_specific_settings)' manifest.json > chromium/manifest.json
 ```
