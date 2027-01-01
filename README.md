@@ -16,7 +16,7 @@ Extension non officielle, sans lien avec Vinted.
 
 ## Installation
 
-Les fichiers sont sur la page des [releases](https://github.com/AdamRespeliers/VintedExtension/releases).
+Les fichiers sont sur la page des [releases](https://github.com/AdamRespeliers/Vintri/releases).
 
 **Firefox sur PC** : ouvrir le fichier `.xpi` avec Firefox, puis **Ajouter**.
 
