@@ -8,4 +8,6 @@ set -a
 . "$HOME/.config/messagerie-vinted/amo.env"
 set +a
 : "${WEB_EXT_API_KEY:?clé manquante dans amo.env}" "${WEB_EXT_API_SECRET:?secret manquant dans amo.env}"
-npx --yes web-ext@latest sign --channel unlisted --source-dir firefox --artifacts-dir signed
+mkdir -p dist/firefox
+cp theme.js logic.js content.js style.css firefox/manifest.json dist/firefox/
+npx --yes web-ext@latest sign --channel unlisted --source-dir dist/firefox --artifacts-dir signed

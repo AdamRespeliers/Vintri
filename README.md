@@ -43,7 +43,7 @@ Tags, prix et réglages restent dans le navigateur, sans synchronisation entre a
 
 ## Développement
 
-Aucune dépendance à installer. `firefox/` contient tout le code ; `chromium/` ne contient que son `manifest.json`, seul fichier différent.
+Aucune dépendance à installer. Le code, à la racine, est commun aux deux versions ; `firefox/` et `chromium/` ne contiennent que leur `manifest.json`.
 
 | Fichier | Rôle |
 |---|---|
@@ -52,10 +52,12 @@ Aucune dépendance à installer. `firefox/` contient tout le code ; `chromium/` 
 | `content.js` | Barre d'outils et échanges avec Vinted |
 | `style.css` | Apparence |
 
-Assembler la version Chromium, à charger depuis `dist/chromium/` :
+Assembler les deux versions, à charger depuis `dist/firefox/` et `dist/chromium/` :
 
 ```sh
-mkdir -p dist/chromium && cp firefox/*.js firefox/style.css chromium/manifest.json dist/chromium/
+for v in firefox chromium; do
+  mkdir -p dist/$v && cp *.js style.css $v/manifest.json dist/$v/
+done
 ```
 
-Pour une nouvelle version, augmenter `version` dans les deux `manifest.json`, puis lancer `./sign.sh` : Mozilla signe `firefox/` sans le publier (clés dans `~/.config/messagerie-vinted/amo.env`).
+Pour une nouvelle version, augmenter `version` dans les deux `manifest.json`, puis lancer `./sign.sh` : Mozilla signe la version Firefox sans la publier (clés dans `~/.config/messagerie-vinted/amo.env`).
