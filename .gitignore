@@ -1,4 +1,5 @@
 # Fichiers générés
+dist/
 signed/
 *.xpi
 *.zip
