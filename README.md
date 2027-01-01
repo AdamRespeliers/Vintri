@@ -51,12 +51,13 @@ Aucune dépendance à installer. Le code, à la racine, est commun aux deux vers
 | `logic.js` | Classement, tri et rapport, sans accès à la page |
 | `content.js` | Barre d'outils et échanges avec Vinted |
 | `style.css` | Apparence |
+| `icon.png` | Icône, exportée en 128 px depuis `icon.svg` |
 
 Assembler les deux versions, à charger depuis `dist/firefox/` et `dist/chromium/` :
 
 ```sh
 for v in firefox chromium; do
-  mkdir -p dist/$v && cp *.js style.css $v/manifest.json dist/$v/
+  mkdir -p dist/$v && cp *.js style.css icon.png $v/manifest.json dist/$v/
 done
 ```
 
