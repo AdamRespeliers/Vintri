@@ -43,7 +43,7 @@ Tags, prix et réglages restent dans le navigateur, sans synchronisation entre a
 
 ## Développement
 
-Aucune dépendance à installer.
+Aucune dépendance à installer. `firefox/` et `chromium/` contiennent chacun l'extension complète ; seul `manifest.json` diffère.
 
 | Fichier | Rôle |
 |---|---|
@@ -52,14 +52,10 @@ Aucune dépendance à installer.
 | `content.js` | Barre d'outils et échanges avec Vinted |
 | `style.css` | Apparence |
 
-```sh
-node --test         # tests
-./sign.sh           # signature par Mozilla, sans publication ; clés dans ~/.config/messagerie-vinted/amo.env
-```
-
-Version Chromium, dans `chromium/` (demande `jq`) :
+Modifier le code dans `firefox/`, puis le recopier :
 
 ```sh
-mkdir -p chromium && cp theme.js logic.js content.js style.css chromium/
-jq '.manifest_version = 3 | del(.browser_specific_settings)' manifest.json > chromium/manifest.json
+cp firefox/*.js firefox/style.css chromium/
 ```
+
+Pour une nouvelle version, augmenter `version` dans les deux `manifest.json`, puis lancer `./sign.sh` : Mozilla signe `firefox/` sans le publier (clés dans `~/.config/messagerie-vinted/amo.env`).

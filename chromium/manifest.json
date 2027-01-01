@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Messagerie Vinted",
+  "version": "1.7.0",
+  "description": "Trier, étiqueter et supprimer plusieurs conversations Vinted à la fois.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.vinted.fr/*"
+      ],
+      "js": [
+        "theme.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.vinted.fr/*"
+      ],
+      "js": [
+        "logic.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ]
+    }
+  ]
+}
