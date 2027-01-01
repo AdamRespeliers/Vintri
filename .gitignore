@@ -1,6 +1,4 @@
 # Fichiers générés
 dist/
-signed/
 *.xpi
 *.zip
-.amo-upload-uuid

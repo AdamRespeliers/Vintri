@@ -60,4 +60,4 @@ for v in firefox chromium; do
 done
 ```
 
-Pour une nouvelle version, augmenter `version` dans les deux `manifest.json`, puis lancer `./sign.sh` : Mozilla signe la version Firefox sans la publier (clés dans `~/.config/messagerie-vinted/amo.env`).
+Pour une nouvelle version, augmenter `version` dans les deux `manifest.json`.
