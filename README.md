@@ -7,9 +7,10 @@ Extension non officielle, sans lien avec Vinted.
 ## Fonctions
 
 - **Tags automatiques** : Vendu & expédié, Vendu, Offres, Discussions. Modifiables à la main, et masquables (une conversation non lue reste toujours visible).
+- **Tag « Prêt à envoyer »**, à choisir à la main quand le colis est prêt ; il passe à Vendu & expédié dès que Vinted signale l'envoi.
 - **Tri** par date ou par tag.
 - **Sélection multiple** pour changer le tag ou supprimer plusieurs conversations.
-- **Rapport des commandes** en Markdown : ce qui est expédié, à envoyer, pas encore payé ou en attente, avec les totaux.
+- **Rapport des commandes** en Markdown : ce qui est expédié, prêt, à envoyer, pas encore payé ou en attente, avec les totaux.
 - **Mode sombre** sur tout le site (bouton ◐ dans la messagerie).
 
 > La suppression est définitive, mais ne concerne que ta messagerie : l'autre membre garde la conversation.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Vintri",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "description": "Trier, étiqueter et supprimer plusieurs conversations Vinted à la fois.",
   "icons": { "128": "icon.png" },
   "permissions": ["storage"],

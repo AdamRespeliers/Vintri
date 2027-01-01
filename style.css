@@ -66,11 +66,13 @@
 /* Tags : pastille sur chaque conversation, et filtres dans la barre. */
 .vm-tag { --tag: var(--greyscale-level-2, 90, 101, 102); }
 .vm-tag[data-tag="shipped"] { --tag: 73, 120, 66; }
+.vm-tag[data-tag="ready"] { --tag: 112, 76, 182; }
 .vm-tag[data-tag="sold"] { --tag: var(--primary-default, 0, 119, 130); }
 .vm-tag[data-tag="offers"] { --tag: 176, 98, 0; }
 /* Mode sombre : Vinted fournit ses couleurs, il ne reste que les nôtres et les éléments natifs (barres de défilement, menus). */
 [data-theme="dark"] { color-scheme: dark; }
 [data-theme="dark"] .vm-tag[data-tag="shipped"] { --tag: 138, 200, 128; }
+[data-theme="dark"] .vm-tag[data-tag="ready"] { --tag: 190, 165, 245; }
 [data-theme="dark"] .vm-tag[data-tag="sold"] { --tag: 134, 205, 207; }
 [data-theme="dark"] .vm-tag[data-tag="offers"] { --tag: 240, 170, 90; }
 /* Oublis du thème de Vinted : encart de l'accueil et blocs de chargement restés blancs. */

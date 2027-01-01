@@ -37,11 +37,13 @@ function classify(c, d) {
   return result;
 }
 
-const TAGS = { shipped: "Vendu & expédié", sold: "Vendu", offers: "Offres", talk: "Discussions" };
-const KIND_TAG = { shipped: "shipped", toShip: "sold", agreed: "offers", offer: "offers", talk: "talk" };
+const TAGS = { shipped: "Vendu & expédié", ready: "Prêt à envoyer", sold: "Vendu", offers: "Offres", talk: "Discussions" };
+const KIND_TAG = { shipped: "shipped", ready: "ready", toShip: "sold", agreed: "offers", offer: "offers", talk: "talk" };
+// « Prêt à envoyer » ne se choisit qu'à la main, et s'efface dès que Vinted signale l'expédition.
+const manualTag = (tag, kind) => (tag === "ready" && kind === "shipped" ? undefined : tag);
 // Un tag choisi à la main l'emporte sur le classement automatique, y compris dans le rapport.
-const withTag = (entry, tag) =>
-  !tag || KIND_TAG[entry.kind] === tag ? entry : { ...entry, kind: { shipped: "shipped", sold: "toShip", offers: "offer", talk: "talk" }[tag], partial: false };
+const withTag = (entry, chosen, tag = manualTag(chosen, entry.kind)) =>
+  !tag || KIND_TAG[entry.kind] === tag ? entry : { ...entry, kind: { shipped: "shipped", ready: "ready", sold: "toShip", offers: "offer", talk: "talk" }[tag], partial: false };
 
 // Un tag masqué ne cache jamais une conversation non lue, pour ne pas rater un message.
 const isShown = (tag, hiddenTags, c) => !hiddenTags.includes(tag) || !c || !!c.is_unread_by_current_user;
@@ -49,8 +51,8 @@ const isShown = (tag, hiddenTags, c) => !hiddenTags.includes(tag) || !c || !!c.i
 // Le tag choisi d'abord, puis les autres, chacun du plus récent au plus ancien.
 // Les conversations sans données restent à la fin, dans leur ordre d'origine.
 function sortIds(ids, data, sort, tags) {
-  const order = [sort, "sold", "shipped", "offers", "talk"];
-  const rank = (id) => (sort === "recent" ? 0 : (order.indexOf(tags.get(id)) + 6) % 6);
+  const order = [sort, "sold", "ready", "shipped", "offers", "talk"];
+  const rank = (id) => (sort === "recent" ? 0 : (order.indexOf(tags.get(id)) + 7) % 7);
   return [...ids].sort((a, b) => !data.has(a) - !data.has(b) || rank(a) - rank(b) || stamp(data.get(b)) - stamp(data.get(a)));
 }
 
@@ -74,7 +76,7 @@ function report(entries, date, complete) {
     const missing = list.filter((e) => e.price === null).length;
     return euros(list.reduce((sum, e) => sum + (e.price ?? 0), 0)) + (missing ? ` + ${missing} prix inconnu${missing > 1 ? "s" : ""}` : "");
   };
-  const categories = [["Expédié", "shipped"], ["Payé, à envoyer", "toShip"], ["Pas encore payé", "agreed"], ["En attente", "offer"]]
+  const categories = [["Expédié", "shipped"], ["Prêt à envoyer", "ready"], ["Payé, à envoyer", "toShip"], ["Pas encore payé", "agreed"], ["En attente", "offer"]]
     .map(([title, kind]) => [title, entries.filter((e) => e.kind === kind).sort((a, b) => a.at - b.at)]);
   // Statut incertain ou historique incomplet : à signaler, sinon une commande pourrait passer inaperçue.
   const check = entries.filter((e) => e.kind === "check" || (e.partial && ["shipped", "toShip", "agreed", "offer"].includes(e.kind)));
@@ -90,4 +92,4 @@ function report(entries, date, complete) {
 
 const findCsrf = (text) => text.match(/CSRF_TOKEN\\*":\\*"([\w-]+)/)?.[1];
 
-if (typeof module !== "undefined") module.exports = { isShown, withTag, sortIds, findCsrf, classify, report, parseEuros, listingPrice };
+if (typeof module !== "undefined") module.exports = { isShown, manualTag, withTag, sortIds, findCsrf, classify, report, parseEuros, listingPrice };

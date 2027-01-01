@@ -108,7 +108,7 @@ const el = (tag, props, ...children) => {
 const tagOptions = () => Object.entries(TAGS).map(([value, label]) => new Option(label, value));
 const ui = {
   sort: el("select", { ariaLabel: "Trier les conversations", onchange: () => { sort = ui.sort.value; render(); } },
-    new Option("Plus récents", "recent"), ...["sold", "offers", "talk"].map((t) => new Option(TAGS[t], t))),
+    new Option("Plus récents", "recent"), ...["sold", "ready", "offers", "talk"].map((t) => new Option(TAGS[t], t))),
   report: el("button", { type: "button", textContent: "Rapport", title: "Télécharger un rapport des commandes", onclick: downloadReport }),
   select: el("button", { type: "button", onclick: () => setSelecting(!selecting) }),
   dark: el("button", { type: "button", textContent: "◐", title: "Mode sombre / clair", ariaLabel: "Mode sombre", onclick: () => storage.local.set({ dark: !isDark() }) }),
@@ -179,7 +179,8 @@ function say(text) {
 }
 
 const autoTag = (id) => KIND_TAG[details.get(id)?.entry.kind];
-const tagOf = (id) => tags[id] ?? autoTag(id);
+const chosenTag = (id) => manualTag(tags[id], details.get(id)?.entry.kind);
+const tagOf = (id) => chosenTag(id) ?? autoTag(id);
 const isDeleted = (id) => stamp(data.get(id)) <= deleted[id];
 // La conversation ouverte reste dans la liste, même si la lire vient de la rendre masquable.
 const isVisible = (id) => !isDeleted(id) && (isShown(tagOf(id), hiddenTags, data.get(id)) || location.pathname.includes(id));
@@ -240,7 +241,7 @@ function render() {
       }
       tag.onchange = () => setTag([id], tag.value);
       setText(tag.options[0], `${TAGS[autoTag(id)] ?? "Sans tag"} (auto)`);
-      if (tag.value !== (tags[id] ?? "")) tag.value = tags[id] ?? "";
+      if (tag.value !== (chosenTag(id) ?? "")) tag.value = chosenTag(id) ?? "";
       tag.dataset.tag = tagOf(id) ?? "";
       tag.setAttribute("aria-label", `Tag de la conversation avec ${login(data.get(id)) || "ce membre"}`);
       check.onchange = () => { check.checked ? selected.add(id) : selected.delete(id); render(); };
@@ -292,7 +293,7 @@ async function savePrices(added) {
 
 // Commandes sans offre : prix des annonces, lu sur leur page. S'arrête si Vinted refuse ; le rapport signale alors les prix manquants.
 async function fetchListingPrices(entries) {
-  const todo = [...entries].filter(([id, e]) => ["shipped", "toShip"].includes(e.kind) && e.price === null && !prices[id] && e.itemIds.length && e.itemIds.every((i) => /^\d+$/.test(i)));
+  const todo = [...entries].filter(([id, e]) => ["shipped", "ready", "toShip"].includes(e.kind) && e.price === null && !prices[id] && e.itemIds.length && e.itemIds.every((i) => /^\d+$/.test(i)));
   const added = {};
   try {
     for (const [i, [id, entry]] of todo.entries()) {
@@ -347,7 +348,7 @@ async function downloadReport() {
     const url = URL.createObjectURL(new Blob([report(entries, now.toLocaleDateString("fr-FR"), complete)], { type: "text/markdown" }));
     el("a", { href: url, download: `commandes_vinted_${now.toLocaleDateString("sv")}.md` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    const unknown = entries.filter((e) => e.price === null && ["shipped", "toShip"].includes(e.kind)).map((e) => e.login);
+    const unknown = entries.filter((e) => e.price === null && ["shipped", "ready", "toShip"].includes(e.kind)).map((e) => e.login);
     say("Rapport téléchargé." + (unknown.length ? ` Annonce introuvable pour : ${unknown.join(", ")}. Ouvre ces conversations une fois, puis refais le rapport.` : ""));
   } catch (e) {
     say(`Rapport impossible : ${e.message}`); // jamais de rapport partiel : une commande pourrait manquer
