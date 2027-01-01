@@ -1,4 +1,4 @@
-# Messagerie Vinted
+# Vintri
 
 Extension de navigateur pour désencombrer la messagerie de [vinted.fr](https://www.vinted.fr) et suivre ses ventes, sur Firefox (PC et Android) et Chromium (Chrome, Edge, Brave, Opera…).
 

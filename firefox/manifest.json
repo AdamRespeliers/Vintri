@@ -1,12 +1,12 @@
 {
   "manifest_version": 2,
-  "name": "Messagerie Vinted",
-  "version": "1.7.0",
+  "name": "Vintri",
+  "version": "1.7.1",
   "description": "Trier, étiqueter et supprimer plusieurs conversations Vinted à la fois.",
   "permissions": ["storage"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "messagerie-vinted@local",
+      "id": "vintri@local",
       "data_collection_permissions": {
         "required": ["none"]
       }
